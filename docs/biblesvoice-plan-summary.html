@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiblesVoice & MySpokenPages - Master Plan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 {
+            text-align: center;
+            color: #c9a227;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: #8b7355;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+        .section h2 {
+            color: #c9a227;
+            border-bottom: 2px solid #c9a227;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th {
+            background: rgba(201, 162, 39, 0.2);
+            color: #c9a227;
+            padding: 12px;
+            text-align: left;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+        td {
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-free { background: #2d5a27; color: #7cfc00; }
+        .badge-paid { background: #5a2727; color: #ffd700; }
+        .badge-done { background: #27505a; color: #00ced1; }
+        .price {
+            font-size: 1.8em;
+            color: #c9a227;
+            font-weight: bold;
+        }
+        .price-note { color: #8b7355; font-size: 0.9em; }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #c9a227;
+        }
+        .feature-card h3 { color: #c9a227; margin-bottom: 10px; }
+        .check { color: #7cfc00; }
+        .cross { color: #ff6b6b; }
+        code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #00ced1;
+        }
+        .highlight {
+            background: linear-gradient(90deg, rgba(201,162,39,0.2), transparent);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        ul { margin-left: 20px; }
+        li { margin: 8px 0; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+        .status-pending { color: #ffa500; }
+        .status-done { color: #7cfc00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BiblesVoice & MySpokenPages</h1>
+        <p class="subtitle">Master Build Plan - Session browneyes07 - January 2026</p>
+
+        <!-- Two Apps Section -->
+        <div class="section">
+            <h2>Two Apps, One Codebase</h2>
+            <table>
+                <tr>
+                    <th>Domain</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><strong>biblesvoice.com</strong></td>
+                    <td>Bible-focused audio reader with all features</td>
+                </tr>
+                <tr>
+                    <td><strong>myspokenpages.com</strong></td>
+                    <td>General audiobook reader (same features, non-Bible)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="section">
+            <h2>Pricing Tiers</h2>
+            <div class="two-col">
+                <div class="feature-card">
+                    <h3><span class="badge badge-free">FREE</span> Version</h3>
+                    <p class="price">$0</p>
+                    <ul>
+                        <li><span class="check">✓</span> 4 Basic Bibles (KJV, ASV, WEB, BBE)</li>
+                        <li><span class="check">✓</span> 2 Voices (1 male, 1 female)</li>
+                        <li><span class="cross">✗</span> No Library (can't upload books)</li>
+                        <li><span class="cross">✗</span> No Voice Marketplace access</li>
+                        <li><span class="cross">✗</span> No 4000+ Bible versions</li>
+                        <li><span class="check">✓</span> Can PAY $49 for voice training</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="badge badge-paid">PAID</span> Version</h3>
+                    <p class="price">$4.99<span class="price-note">/month</span></p>
+                    <p class="price-note">OR $49/year (save $10)</p>
+                    <ul>
+                        <li><span class="check">✓</span> ALL 4000+ Bible versions</li>
+                        <li><span class="check">✓</span> ALL 50 Piper voices + Emotion AI</li>
+                        <li><span class="check">✓</span> Unlimited Library (upload books)</li>
+                        <li><span class="check">✓</span> Voice Marketplace access</li>
+                        <li><span class="check">✓</span> Voice Training ($49 one-time)</li>
+                        <li><span class="check">✓</span> OCR Scanner (scan physical books)</li>
+                        <li><span class="check">✓</span> Multi-Voice Narration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Marketplace Section -->
+        <div class="section">
+            <h2>Voice Marketplace</h2>
+            <div class="highlight">
+                <strong>Revenue Split:</strong> 70% to voice actor / 30% to platform
+            </div>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>User Voice Training</td>
+                    <td><strong>$49</strong> one-time</td>
+                    <td>Train your own voice with Chatterbox</td>
+                </tr>
+                <tr>
+                    <td>Premium Voice (per book)</td>
+                    <td><strong>$1</strong> default</td>
+                    <td>Higher rated voices cost more. Actors can set own price.</td>
+                </tr>
+                <tr>
+                    <td>Marketplace Actor Training</td>
+                    <td><strong>FREE</strong></td>
+                    <td>We train voices for free to attract actors</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Licensing Section -->
+        <div class="section">
+            <h2>Licensing System (Bubba-Nugget Key System)</h2>
+            <div class="highlight">
+                <strong>Key Format:</strong> <code>PRODUCT-TIER-XXXXXX-XXXXXX-XXXXXX-SIGNATURE</code><br>
+                <strong>Example:</strong> <code>BV-PRO-A3F2B1-C4D5E6-F7G8H9-XYZabc12</code>
+            </div>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Setting</th>
+                </tr>
+                <tr>
+                    <td>Encryption</td>
+                    <td>RSA-4096 signed keys</td>
+                </tr>
+                <tr>
+                    <td>Machine Limit</td>
+                    <td>2 devices per license</td>
+                </tr>
+                <tr>
+                    <td>Offline Tokens</td>
+                    <td>7-day validity, then revalidate</td>
+                </tr>
+                <tr>
+                    <td>Server</td>
+                    <td>bubba-nugget.com (PostgreSQL)</td>
+                </tr>
+                <tr>
+                    <td>Payment</td>
+                    <td>Stripe subscription</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Authentication Section -->
+        <div class="section">
+            <h2>Authentication</h2>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Provider</th>
+                    <th>Cost</th>
+                </tr>
+                <tr>
+                    <td>Email/Password</td>
+                    <td>NextAuth.js</td>
+                    <td><span class="badge badge-free">FREE</span></td>
+                </tr>
+                <tr>
+                    <td>Google OAuth</td>
+                    <td>NextAuth.js</td>
+                    <td><span class="badge badge-free">FREE</span></td>
+                </tr>
+                <tr>
+                    <td>Apple OAuth</td>
+                    <td>NextAuth.js</td>
+                    <td><span class="badge badge-free">FREE</span></td>
+                </tr>
+                <tr>
+                    <td>Email 2FA</td>
+                    <td>dialyourcalls.com</td>
+                    <td>Bundled</td>
+                </tr>
+                <tr>
+                    <td>SMS 2FA</td>
+                    <td>dialyourcalls.com</td>
+                    <td>Bundled</td>
+                </tr>
+                <tr>
+                    <td>Voice Verification</td>
+                    <td>dialyourcalls.com</td>
+                    <td>Bundled</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Technology Stack Section -->
+        <div class="section">
+            <h2>Technology Stack (All FREE/Open Source)</h2>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>License</th>
+                </tr>
+                <tr>
+                    <td>Platform</td>
+                    <td>Capacitor (hybrid native)</td>
+                    <td>MIT</td>
+                </tr>
+                <tr>
+                    <td>Free TTS</td>
+                    <td>Piper TTS (50+ voices)</td>
+                    <td>MIT</td>
+                </tr>
+                <tr>
+                    <td>Premium TTS</td>
+                    <td>Chatterbox (emotion control)</td>
+                    <td>MIT</td>
+                </tr>
+                <tr>
+                    <td>Voice Training</td>
+                    <td>Chatterbox</td>
+                    <td>MIT</td>
+                </tr>
+                <tr>
+                    <td>Emotion Detection</td>
+                    <td>RoBERTa/BERT</td>
+                    <td>Open Source</td>
+                </tr>
+                <tr>
+                    <td>OCR</td>
+                    <td>Tesseract.js</td>
+                    <td>Apache 2.0</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Contextual Emotion AI Section -->
+        <div class="section">
+            <h2>Contextual Emotion AI (CORE FEATURE)</h2>
+            <div class="highlight">
+                <strong>The Killer Differentiator:</strong> Voice changes with the story mood automatically!
+            </div>
+            <p><strong>Pipeline:</strong> TEXT → [RoBERTa] → Detect mood → [Chatterbox] → Speak with emotion</p>
+            <table>
+                <tr>
+                    <th>Emotion</th>
+                    <th>Chatterbox Settings</th>
+                    <th>Example Text</th>
+                </tr>
+                <tr>
+                    <td>Excitement</td>
+                    <td>exaggeration=0.8, cfg=0.3</td>
+                    <td>"The sword clashed against steel!"</td>
+                </tr>
+                <tr>
+                    <td>Sadness</td>
+                    <td>exaggeration=0.6, cfg=0.6</td>
+                    <td>"She wept as he walked away..."</td>
+                </tr>
+                <tr>
+                    <td>Anger</td>
+                    <td>exaggeration=0.85, cfg=0.25</td>
+                    <td>"How DARE you betray me!"</td>
+                </tr>
+                <tr>
+                    <td>Fear</td>
+                    <td>exaggeration=0.7, cfg=0.4</td>
+                    <td>"Something moved in the darkness..."</td>
+                </tr>
+                <tr>
+                    <td>Joy</td>
+                    <td>exaggeration=0.75, cfg=0.35</td>
+                    <td>"We won! We actually won!"</td>
+                </tr>
+                <tr>
+                    <td>Neutral</td>
+                    <td>exaggeration=0.5, cfg=0.5</td>
+                    <td>"He walked to the store."</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Implementation Phases Section -->
+        <div class="section">
+            <h2>Implementation Phases</h2>
+
+            <h3 style="color: #7cfc00; margin: 20px 0 10px;">Phase 1: Foundation <span class="badge badge-done">COMPLETE</span></h3>
+            <ul>
+                <li><span class="status-done">✓</span> Auth system (login/register)</li>
+                <li><span class="status-done">✓</span> Basic leather-bound reader</li>
+                <li><span class="status-done">✓</span> Web Speech API TTS (fallback)</li>
+                <li><span class="status-done">✓</span> File upload & paste text</li>
+                <li><span class="status-done">✓</span> Cloudflare R2 setup</li>
+                <li><span class="status-done">✓</span> Bible download system (4 translations)</li>
+            </ul>
+
+            <h3 style="color: #ffa500; margin: 20px 0 10px;">Phase 2A: Licensing & Tiers <span class="badge" style="background:#5a4527;color:#ffa500;">IN PROGRESS</span></h3>
+            <ul>
+                <li><span class="status-done">✓</span> Delete wrong TTS code (Kokoro/ElevenLabs)</li>
+                <li><span class="status-pending">○</span> Add BiblesVoice to bubba-nugget.com licensing DB</li>
+                <li><span class="status-pending">○</span> Create FREE and PAID tiers</li>
+                <li><span class="status-pending">○</span> Integrate license validation</li>
+                <li><span class="status-pending">○</span> Add Stripe subscription ($4.99/mo, $49/year)</li>
+                <li><span class="status-pending">○</span> Implement feature gating</li>
+                <li><span class="status-pending">○</span> Add Google + Apple OAuth</li>
+                <li><span class="status-pending">○</span> Integrate dialyourcalls.com API for 2FA</li>
+            </ul>
+
+            <h3 style="color: #8b7355; margin: 20px 0 10px;">Phase 2B: Offline TTS + Emotion AI</h3>
+            <ul>
+                <li><span class="status-pending">○</span> Set up Capacitor</li>
+                <li><span class="status-pending">○</span> Integrate Piper TTS (50 voices)</li>
+                <li><span class="status-pending">○</span> Integrate Chatterbox (emotion TTS)</li>
+                <li><span class="status-pending">○</span> Build RoBERTa emotion detection</li>
+                <li><span class="status-pending">○</span> Build voice selector UI</li>
+            </ul>
+
+            <h3 style="color: #8b7355; margin: 20px 0 10px;">Phase 3: Voice Training & Marketplace</h3>
+            <ul>
+                <li><span class="status-pending">○</span> User voice training ($49 charge)</li>
+                <li><span class="status-pending">○</span> Marketplace backend</li>
+                <li><span class="status-pending">○</span> Payment system (per-book licensing)</li>
+                <li><span class="status-pending">○</span> Voice store UI</li>
+                <li><span class="status-pending">○</span> Rating/review system</li>
+            </ul>
+        </div>
+
+        <!-- Decisions Summary Section -->
+        <div class="section">
+            <h2>All Confirmed Decisions</h2>
+            <table>
+                <tr>
+                    <th>#</th>
+                    <th>Decision</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td>1</td><td>Subscription price</td><td><strong>$4.99/month OR $49/year</strong></td></tr>
+                <tr><td>2</td><td>FREE tier</td><td>4 Bibles, 2 voices, no library</td></tr>
+                <tr><td>3</td><td>PAID tier</td><td>All features, all voices, all Bibles</td></tr>
+                <tr><td>4</td><td>Voice actor revenue split</td><td><strong>70% actor / 30% platform</strong></td></tr>
+                <tr><td>5</td><td>User voice training</td><td><strong>$49 one-time</strong></td></tr>
+                <tr><td>6</td><td>Premium voice per-book</td><td><strong>$1 default</strong> (rating affects price)</td></tr>
+                <tr><td>7</td><td>Free voices (PAID users)</td><td>Bundle all 50 Piper voices</td></tr>
+                <tr><td>8</td><td>License system</td><td>Bubba-Nugget RSA-4096 keys</td></tr>
+                <tr><td>9</td><td>Authentication</td><td>Email/Password + Google + Apple + 2FA</td></tr>
+                <tr><td>10</td><td>2FA provider</td><td>dialyourcalls.com</td></tr>
+                <tr><td>11</td><td>Machine limit</td><td>2 devices per license</td></tr>
+                <tr><td>12</td><td>Offline tokens</td><td>7-day validity</td></tr>
+            </table>
+        </div>
+
+        <p style="text-align: center; color: #8b7355; margin-top: 30px;">
+            Generated by Claude Code - Session browneyes07 - January 11, 2026
+        </p>
+    </div>
+</body>
+</html>

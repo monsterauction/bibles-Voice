@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files (contains secrets!)
+.env
+.env.local
+.env.production.local
+*.env.local
+
+# Keep example files
+!.env.example
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+
+# Misc
+.cache/
+
+# Backups (local only)
+backups/
+
+# Large Bible JSON files (temporary - will use Git LFS)
+bibles/*.json
+!bibles/catalog.json

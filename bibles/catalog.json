@@ -1,0 +1,78 @@
+[
+  {
+    "code": "KJV",
+    "name": "King James Version",
+    "language": "English",
+    "languageCode": "en",
+    "description": "The authorized King James Version of the Bible, first published in 1611. One of the most influential English translations ever produced.",
+    "copyright": "Public Domain",
+    "isPublicDomain": true,
+    "url": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json",
+    "filename": "kjv.json",
+    "fileSize": 8619849,
+    "verseCount": 31100,
+    "sampleVerses": {
+      "John 3:16": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "Psalm 23:1": "[A Psalm of David.] The LORD {is} my shepherd; I shall not want.",
+      "Genesis 1:1": "In the beginning God created the heaven and the earth.",
+      "Proverbs 3:5": "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
+    }
+  },
+  {
+    "code": "ASV",
+    "name": "American Standard Version",
+    "language": "English",
+    "languageCode": "en",
+    "description": "Published in 1901, the ASV is a revision of the KJV using more modern language while maintaining accuracy to the original texts.",
+    "copyright": "Public Domain",
+    "isPublicDomain": true,
+    "url": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_bbe.json",
+    "filename": "asv.json",
+    "fileSize": 8341341,
+    "verseCount": 31104,
+    "sampleVerses": {
+      "John 3:16": "For God had such love for the world that he gave his only Son, so that whoever has faith in him may not come to destruction but have eternal life.",
+      "Psalm 23:1": "- A Psalm. Of David. - The Lord takes care of me as his sheep; I will not be without any good thing.",
+      "Genesis 1:1": "At the first God made the heaven and the earth.",
+      "Proverbs 3:5": "Put all your hope in God, not looking to your reason for support."
+    }
+  },
+  {
+    "code": "WEB",
+    "name": "World English Bible",
+    "language": "English",
+    "languageCode": "en",
+    "description": "A modern public domain translation based on the ASV, updated with contemporary English while preserving accuracy.",
+    "copyright": "Public Domain",
+    "isPublicDomain": true,
+    "url": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json",
+    "filename": "web.json",
+    "fileSize": 8619827,
+    "verseCount": 31100,
+    "sampleVerses": {
+      "John 3:16": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      "Psalm 23:1": "[A Psalm of David.] The LORD {is} my shepherd; I shall not want.",
+      "Genesis 1:1": "In the beginning God created the heaven and the earth.",
+      "Proverbs 3:5": "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
+    }
+  },
+  {
+    "code": "BBE",
+    "name": "Bible in Basic English",
+    "language": "English",
+    "languageCode": "en",
+    "description": "Translated using a vocabulary of only 1000 words, making it easy to understand for non-native English speakers.",
+    "copyright": "Public Domain",
+    "isPublicDomain": true,
+    "url": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_bbe.json",
+    "filename": "bbe.json",
+    "fileSize": 8341321,
+    "verseCount": 31104,
+    "sampleVerses": {
+      "John 3:16": "For God had such love for the world that he gave his only Son, so that whoever has faith in him may not come to destruction but have eternal life.",
+      "Psalm 23:1": "- A Psalm. Of David. - The Lord takes care of me as his sheep; I will not be without any good thing.",
+      "Genesis 1:1": "At the first God made the heaven and the earth.",
+      "Proverbs 3:5": "Put all your hope in God, not looking to your reason for support."
+    }
+  }
+]
