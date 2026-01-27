@@ -394,7 +394,7 @@ export function VoicesScreen({
               background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
               border: `1px solid ${theme.colors.accent}30`,
             }}
-            onClick={onTrainVoice || (() => router.push('/voice-training'))}
+            onClick={onTrainVoice || (() => router.push('/settings/voice-training'))}
           >
             {/* Icon */}
             <div

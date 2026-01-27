@@ -13,8 +13,14 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { getPublicUrl } from '@/lib/r2/client';
 
-// GPT-SoVITS inference endpoint (when running locally or on cloud GPU)
-const SOVITS_INFERENCE_URL = process.env.SOVITS_INFERENCE_URL || 'http://localhost:9880';
+// GPT-SoVITS inference endpoint (requires cloud GPU server in production)
+// Set SOVITS_INFERENCE_URL in .env to your GPU server URL
+const SOVITS_INFERENCE_URL = process.env.SOVITS_INFERENCE_URL;
+
+// Check if SoVITS is configured
+function isSoVITSConfigured(): boolean {
+  return !!SOVITS_INFERENCE_URL && !SOVITS_INFERENCE_URL.includes('localhost');
+}
 
 interface TTSRequest {
   text: string;
@@ -25,6 +31,18 @@ interface TTSRequest {
 
 export async function POST(request: NextRequest) {
   try {
+    // Check if SoVITS is configured
+    if (!isSoVITSConfigured()) {
+      return NextResponse.json(
+        {
+          error: 'Trained voice TTS not configured. Set SOVITS_INFERENCE_URL in environment.',
+          code: 'SOVITS_NOT_CONFIGURED',
+          fallback: true, // Client should fallback to Piper TTS
+        },
+        { status: 503 }
+      );
+    }
+
     // Check authentication
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {

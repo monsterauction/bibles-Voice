@@ -128,16 +128,6 @@ const COLOR_PALETTES = {
     surfaceAlt: 'rgba(35, 55, 40, 0.95)',
     border: 'rgba(201, 162, 39, 0.3)',
   },
-  gray: {
-    primary: '#2D2D30',
-    secondary: '#3C3C41',
-    accent: '#C0A860',
-    text: '#E8E8E8',
-    textMuted: '#A0A0A0',
-    surface: 'rgba(45, 45, 48, 0.95)',
-    surfaceAlt: 'rgba(60, 60, 65, 0.95)',
-    border: 'rgba(192, 168, 96, 0.3)',
-  },
   maroon: {
     primary: '#281219',
     secondary: '#3A1C26',
@@ -212,7 +202,6 @@ const COLOR_NAMES: Record<string, string> = {
   crimson: 'Deep Crimson',
   darkbrown: 'Espresso',
   forest: 'Forest Green',
-  gray: 'Slate Gray',
   maroon: 'Rich Maroon',
   navy: 'Navy Blue',
   purple: 'Royal Purple',
@@ -245,7 +234,7 @@ function generateThemes(): Record<string, Theme> {
         baseColor: color,
         crossStyle: cross,
         cover: coverPath,
-        background: `/images/backgrounds/${color}.png`,
+        background: `/images/backgrounds/leather-${color}.png`,
         colors: COLOR_PALETTES[color as keyof typeof COLOR_PALETTES],
       };
     }

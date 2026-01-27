@@ -61,7 +61,7 @@ export function StatsScreen({ onBack }: StatsScreenProps) {
           className="p-2 rounded-lg"
           style={{ background: `${theme.colors.accent}20` }}
         >
-          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} />
+          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} style={{ transform: 'scaleX(-1)' }} />
         </button>
 
         <h1 className="text-xl" style={{ fontFamily: headingFont.family, color: theme.colors.accent }}>

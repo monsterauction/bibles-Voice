@@ -42,3 +42,6 @@ backups/
 # Large Bible JSON files (temporary - will use Git LFS)
 bibles/*.json
 !bibles/catalog.json
+node_modules/
+
+nul

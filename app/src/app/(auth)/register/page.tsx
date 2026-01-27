@@ -18,6 +18,7 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,8 +53,8 @@ export default function RegisterPage() {
         return;
       }
 
-      // Redirect to login page on success
-      router.push("/login?registered=true");
+      // Show success message
+      setSuccess(true);
     } catch (err) {
       setError("An unexpected error occurred");
     } finally {
@@ -97,6 +98,36 @@ export default function RegisterPage() {
           </p>
         </div>
 
+        {success ? (
+          <div className="text-center">
+            <div
+              className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+              style={{ background: `${theme.colors.accent}30` }}
+            >
+              <span className="text-3xl">✉️</span>
+            </div>
+            <h2 className="text-xl mb-4" style={{ color: theme.colors.text }}>
+              Check Your Email
+            </h2>
+            <p className="opacity-80 mb-6" style={{ color: theme.colors.text }}>
+              We&apos;ve sent a verification link to <strong>{email}</strong>.
+              Please click the link to verify your account.
+            </p>
+            <p className="text-sm opacity-60 mb-6" style={{ color: theme.colors.text }}>
+              Didn&apos;t receive the email? Check your spam folder or wait a few minutes.
+            </p>
+            <Link
+              href="/login"
+              className="inline-block py-3 px-6 rounded-lg font-medium transition-all"
+              style={{
+                background: `linear-gradient(135deg, ${theme.colors.accent}, ${theme.colors.accent}cc)`,
+                color: theme.colors.primary,
+              }}
+            >
+              Go to Sign In
+            </Link>
+          </div>
+        ) : (
         <form className="space-y-4" onSubmit={handleSubmit}>
           {error && (
             <div className="bg-red-900/30 border border-red-500 text-red-400 px-4 py-3 rounded-lg">
@@ -228,6 +259,7 @@ export default function RegisterPage() {
             </p>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

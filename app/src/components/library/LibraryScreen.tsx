@@ -12,6 +12,7 @@ import { useTheme } from '@/lib/theme';
 import { useTypography } from '@/lib/typography';
 import { TabBar } from '@/components/ui/TabBar';
 import { HamburgerMenu } from '@/components/ui/HamburgerMenu';
+import { useToast } from '@/components/ui/Toast';
 
 interface LocalBook {
   id: string;
@@ -46,6 +47,7 @@ export function LibraryScreen({
   const router = useRouter();
   const { theme } = useTheme();
   const { headingFont, bodyFont } = useTypography();
+  const { showToast } = useToast();
 
   const [showMenu, setShowMenu] = useState(false);
   const [showPasteModal, setShowPasteModal] = useState(false);
@@ -104,7 +106,7 @@ export function LibraryScreen({
       }
     } catch (error) {
       console.error('Error reading file:', error);
-      alert('Failed to read file. Please try again.');
+      showToast('Failed to read file. Please try again.', 'error');
     } finally {
       setIsUploading(false);
       setUploadProgress(null);
@@ -121,7 +123,7 @@ export function LibraryScreen({
     }
 
     if (!pastedText.trim() || !pasteTitle.trim()) {
-      alert('Please enter both a title and content.');
+      showToast('Please enter both a title and content.', 'error');
       return;
     }
 

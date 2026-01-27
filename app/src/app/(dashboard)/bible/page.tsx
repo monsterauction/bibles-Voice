@@ -244,7 +244,7 @@ function BibleReaderContent() {
       <header
         className="sticky top-0 z-10 px-4 py-3"
         style={{
-          background: `linear-gradient(180deg, ${theme.colors.primary}ee, ${theme.colors.primary}cc)`,
+          background: 'transparent',
           borderBottom: `1px solid ${theme.colors.accent}20`,
         }}
       >

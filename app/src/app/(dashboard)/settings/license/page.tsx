@@ -177,7 +177,7 @@ export default function LicenseSettingsPage() {
             <ul className="space-y-2 text-[#d4c4a8]">
               <li className="flex items-center gap-2">
                 <span className="text-green-500">&#10003;</span>
-                All 4000+ Bible versions
+                All 5,000+ Bible versions
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-green-500">&#10003;</span>
@@ -229,7 +229,7 @@ export default function LicenseSettingsPage() {
                 <tr className="border-b border-[#8b7355]/30">
                   <td className="py-2">Bible Versions</td>
                   <td className="text-center">4</td>
-                  <td className="text-center text-[#c9a227]">4000+</td>
+                  <td className="text-center text-[#c9a227]">5,000+</td>
                 </tr>
                 <tr className="border-b border-[#8b7355]/30">
                   <td className="py-2">AI Voices</td>

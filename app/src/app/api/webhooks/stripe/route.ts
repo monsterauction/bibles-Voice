@@ -8,6 +8,87 @@ import { getVoiceTrainingService } from "@/lib/voice-training";
 // Disable body parsing, we need raw body for signature verification
 export const dynamic = "force-dynamic";
 
+// ============================================
+// LICENSING SERVER INTEGRATION
+// ============================================
+const LICENSING_SERVER = process.env.LICENSING_SERVER_URL || 'https://bubba-nugget.com';
+const LICENSING_API_KEY = process.env.LICENSING_API_KEY || '';
+
+/**
+ * Create a license key via bubba-nugget.com
+ */
+async function createLicenseKey(
+  customerEmail: string,
+  plan: string,
+  stripeSubscriptionId: string
+): Promise<string | null> {
+  if (!LICENSING_API_KEY) {
+    console.warn('LICENSING_API_KEY not configured, skipping license creation');
+    return null;
+  }
+
+  try {
+    const response = await fetch(`${LICENSING_SERVER}/api/admin/licensing/create`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${LICENSING_API_KEY}`,
+      },
+      body: JSON.stringify({
+        productCode: 'biblesvoice',
+        tierCode: 'pro',
+        customerEmail,
+        customerName: customerEmail.split('@')[0],
+        expiresAt: plan === 'yearly'
+          ? new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
+          : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+        notes: `Stripe subscription: ${stripeSubscriptionId}`,
+        orderId: stripeSubscriptionId,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error('Failed to create license:', await response.text());
+      return null;
+    }
+
+    const data = await response.json();
+    return data.licenseKey;
+  } catch (error) {
+    console.error('License creation error:', error);
+    return null;
+  }
+}
+
+/**
+ * Revoke a license key when subscription is canceled
+ */
+async function revokeLicenseKey(orderId: string): Promise<boolean> {
+  if (!LICENSING_API_KEY) {
+    console.warn('LICENSING_API_KEY not configured, skipping license revocation');
+    return false;
+  }
+
+  try {
+    const response = await fetch(`${LICENSING_SERVER}/api/admin/licensing/revoke`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${LICENSING_API_KEY}`,
+      },
+      body: JSON.stringify({
+        orderId,
+        reason: 'Subscription canceled',
+      }),
+    });
+
+    return response.ok;
+  } catch (error) {
+    console.error('License revocation error:', error);
+    return false;
+  }
+}
+
 export async function POST(request: NextRequest) {
   if (!stripe) {
     console.error("Stripe is not configured");
@@ -102,7 +183,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   // Handle different product types
   if (productId === "PRO_MONTHLY" || productId === "PRO_YEARLY") {
     // Subscription - update user tier
-    await prisma.user.update({
+    const user = await prisma.user.update({
       where: { id: userId },
       data: {
         subscriptionTier: "PRO",
@@ -123,6 +204,19 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
         currentPeriodEnd: new Date(Date.now() + (productId === "PRO_MONTHLY" ? 30 : 365) * 24 * 60 * 60 * 1000),
       },
     });
+
+    // Create license key via licensing server
+    if (user.email) {
+      const plan = productId === "PRO_YEARLY" ? "yearly" : "monthly";
+      const licenseKey = await createLicenseKey(
+        user.email,
+        plan,
+        session.subscription as string
+      );
+      if (licenseKey) {
+        console.log(`License ${licenseKey} created for ${user.email}`);
+      }
+    }
   } else if (productId === "BIBLE_SINGLE") {
     // Single Bible purchase
     const bibleCode = session.metadata?.bibleCode;
@@ -327,6 +421,12 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
       status: "CANCELED",
     },
   });
+
+  // Revoke license key
+  const revoked = await revokeLicenseKey(subscription.id);
+  if (revoked) {
+    console.log(`License revoked for subscription ${subscription.id}`);
+  }
 
   // Check if user has any other active subscriptions
   const activeSubscriptions = await prisma.subscription.findFirst({

@@ -102,7 +102,6 @@ Added to `VoiceTrainingStatus` enum:
 Added to `.env`:
 ```
 REPLICATE_API_TOKEN="YOUR_REPLICATE_API_TOKEN_HERE"
-FIREWORKS_API_KEY="" # For Whisper transcription (optional)
 ```
 
 ### 7. Voice Training UI (Enhanced)

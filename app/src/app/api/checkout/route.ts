@@ -31,7 +31,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Build success/cancel URLs
-    const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+    if (!process.env.NEXTAUTH_URL) {
+      throw new Error("NEXTAUTH_URL environment variable is not configured");
+    }
+    const baseUrl = process.env.NEXTAUTH_URL;
     let successUrl = `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`;
     let cancelUrl = `${baseUrl}/pricing`;
 

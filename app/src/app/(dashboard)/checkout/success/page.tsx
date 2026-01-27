@@ -79,7 +79,7 @@ function CheckoutSuccessContent() {
         <div
           className="max-w-md w-full p-8 rounded-lg text-center"
           style={{
-            background: "linear-gradient(135deg, #3d2c1f 0%, #2d1f15 100%)",
+            background: "transparent",
             border: "2px solid #8b4513",
           }}
         >
@@ -122,7 +122,7 @@ function CheckoutSuccessContent() {
       <div
         className="max-w-md w-full p-8 rounded-lg text-center"
         style={{
-          background: "linear-gradient(135deg, #3d2c1f 0%, #2d1f15 100%)",
+          background: "transparent",
           border: "2px solid #c9a227",
         }}
       >

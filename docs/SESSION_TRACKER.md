@@ -1,6 +1,6 @@
 # My Spoken Pages - Session Tracker
 
-## CURRENT SESSION KEYWORD: browneyes08
+## CURRENT SESSION KEYWORD: browneyes09
 
 **IMPORTANT FOR ALL FUTURE SESSIONS:**
 1. Read this file at session start
@@ -268,10 +268,10 @@ E:\MySpokenPages\app\src\
 ---
 
 ## Session Chain Info
-- **Current Session ID:** browneyes08
-- **Keyword:** browneyes08
-- **Date:** 2026-01-12
-- **Previous Session:** browneyes07
+- **Current Session ID:** browneyes09
+- **Keyword:** browneyes09
+- **Date:** 2026-01-23
+- **Previous Session:** browneyes08
 
 ---
 
@@ -537,3 +537,80 @@ src/lib/tts/index.ts        - Added new exports
 - [ ] dialyourcalls.com 2FA (waiting for API)
 - [ ] Phase 4: OCR, Camera, EPUB, PDF
 - [ ] Phase 5: AI Context Scanner, Character Voice, Multi-Voice
+
+---
+
+## Session browneyes09 - Work Completed
+
+### Summary
+Implemented Steps A, A2, B, and C from the BiblesVoice implementation plan. Fixed cover page display, applied leather backgrounds to all dashboard pages, created comprehensive APP_FLOW_MAP.md, and built the final 4 remaining Phase 3 screens.
+
+### Step A: Cover Page CSS Fix ✅
+- `.cover-page` now has padding (15px desktop, 8px mobile) so cover floats with dark border
+- `.cover-page > *` has max-width:400px, border-radius:4px, enhanced box-shadow
+- Mobile media query @media(max-width:430px) for thinner padding
+- Book appears to "float" on dark surface instead of filling viewport edge-to-edge
+
+### Step A2: Leather Backgrounds Everywhere ✅
+- `.dashboard-container` now uses `var(--theme-background)` with cover/center
+- `.app-header` changed to `background: transparent` (leather shows through)
+- `.app-content` changed to `background: transparent`
+- `.tab-bar` changed to `background: transparent`
+- Cards/grid items keep their semi-transparent surface colors for readability
+- Theme changes now affect ALL pages simultaneously
+
+### Step B: APP_FLOW_MAP.md ✅
+- Created `E:\MySpokenPages\docs\APP_FLOW_MAP.md` (380+ lines)
+- Documents every interactive element across all 22+ screens
+- Includes: TabBar, HamburgerMenu, AudioPlayer, AppHeader global components
+- Maps each element to its action and target (navigation, API, state change)
+- Includes API endpoint reference (18 endpoints)
+- Includes state management summary (localStorage, contexts, IndexedDB)
+- Includes feature gate map (8 gated features)
+
+### Step C: Final 4 Phase 3 Screens ✅
+1. **`/multivoice`** - Character voice assignment (8 Bible characters, 6 voices, localStorage persistence)
+2. **`/landscape`** - Split-screen mode selector (3 modes, ratio slider, preview)
+3. **`/handwriting`** - Canvas drawing tool (pen/highlighter/eraser, colors, thickness, save as PNG)
+4. **`/videos`** - Video library (12 books, recent videos, chapter grid, pop-up player, premium gate)
+
+### Bug Fixes
+- Fixed import path: `useFeatureAccess` was imported from `@/lib/licensing/feature-gates` (server-side) instead of `@/hooks/useFeatureAccess` (client hook)
+- Added `"animated_videos"` to client-side `Feature` type union in `useFeatureAccess.ts`
+- Changed feature key from non-existent `video_library` to `animated_videos`
+
+### Build Status
+- `npm run build` passes clean
+- 61 total routes (57 existing + 4 new)
+- No TypeScript errors
+
+### Files Created (browneyes09)
+```
+docs/APP_FLOW_MAP.md
+app/src/app/(dashboard)/multivoice/page.tsx
+app/src/components/multivoice/MultiVoiceScreen.tsx
+app/src/app/(dashboard)/landscape/page.tsx
+app/src/components/landscape/LandscapeScreen.tsx
+app/src/app/(dashboard)/handwriting/page.tsx
+app/src/components/handwriting/HandwritingScreen.tsx
+app/src/app/(dashboard)/videos/page.tsx
+app/src/components/videos/VideosScreen.tsx
+```
+
+### Files Modified (browneyes09)
+```
+app/src/app/globals.css (cover page padding + leather backgrounds)
+app/src/hooks/useFeatureAccess.ts (added animated_videos to Feature type)
+```
+
+### All Phase 3 Screens Now Complete
+All UI screens from the implementation plan are built. Next steps are backend phases (5-11).
+
+### Remaining Tasks
+- [ ] Phase 5: Account System (email service, auth wiring, account types, church, 2FA)
+- [ ] Phase 6: Subscription System (Stripe wiring, feature gating UI, micro-purchases)
+- [ ] Phase 7: License Key System (generation, validation, offline tokens)
+- [ ] Phase 8: Admin Panel (dashboard, user/subscription/content management)
+- [ ] Phase 9: Support System (tickets, admin dashboard, email notifications)
+- [ ] Phase 10: Marketplace API (public endpoints, API keys, widget)
+- [ ] Phase 11: Domain Detection (branding per domain)

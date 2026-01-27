@@ -204,8 +204,6 @@ enum VoiceEngine {
   PIPER         // Free, offline (Piper TTS)
   CHATTERBOX    // Emotion-aware (cloned voices)
   KOKORO        // Free, local
-  ELEVENLABS    // Premium
-  OPENAI        // Premium
 }
 
 model BookVoiceAssignment {

@@ -82,7 +82,7 @@ export function HelpScreen({ onBack, onContactSupport }: HelpScreenProps) {
           className="p-2 rounded-lg"
           style={{ background: `${theme.colors.accent}20` }}
         >
-          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} />
+          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} style={{ transform: 'scaleX(-1)' }} />
         </button>
 
         <h1 className="text-xl" style={{ fontFamily: headingFont.family, color: theme.colors.accent }}>
@@ -95,28 +95,17 @@ export function HelpScreen({ onBack, onContactSupport }: HelpScreenProps) {
       {/* Main Content */}
       <main className="flex-1 overflow-auto pb-6">
         {/* Quick Actions */}
-        <div className="px-3 pt-4 grid grid-cols-2 gap-2">
-          <button
-            onClick={() => router.push('/tutorial')}
-            className="p-4 rounded-xl flex flex-col items-center gap-2"
-            style={{
-              background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
-              border: `1px solid ${theme.colors.accent}30`,
-            }}
-          >
-            <Image src="/images/icons/book.png" alt="" width={32} height={32} />
-            <span className="text-sm" style={{ color: theme.colors.text }}>Tutorial</span>
-          </button>
+        <div className="px-3 pt-4">
           <button
             onClick={onContactSupport || (() => window.open('mailto:support@biblesvoice.com'))}
-            className="p-4 rounded-xl flex flex-col items-center gap-2"
+            className="w-full p-4 rounded-xl flex items-center justify-center gap-3"
             style={{
               background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
               border: `1px solid ${theme.colors.accent}30`,
             }}
           >
             <Image src="/images/icons/mail.png" alt="" width={32} height={32} />
-            <span className="text-sm" style={{ color: theme.colors.text }}>Contact Us</span>
+            <span className="text-sm font-semibold" style={{ color: theme.colors.text }}>Contact Support</span>
           </button>
         </div>
 

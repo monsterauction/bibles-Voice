@@ -81,7 +81,7 @@ export default function PricingPage() {
       <header
         className="flex items-center justify-between px-4 py-3 flex-shrink-0"
         style={{
-          background: `linear-gradient(180deg, ${theme.colors.primary}ee, ${theme.colors.primary}cc)`,
+          background: 'transparent',
           borderBottom: `1px solid ${theme.colors.accent}20`,
         }}
       >
@@ -90,7 +90,7 @@ export default function PricingPage() {
           className="p-2 rounded-lg"
           style={{ background: `${theme.colors.accent}20` }}
         >
-          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} />
+          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} style={{ transform: 'scaleX(-1)' }} />
         </button>
 
         <h1 className="text-xl" style={{ fontFamily: headingFont.family, color: theme.colors.accent }}>
@@ -141,7 +141,7 @@ export default function PricingPage() {
                 Unlock the Full Experience
               </h2>
               <p className="opacity-70 max-w-md mx-auto" style={{ color: theme.colors.text }}>
-                Get access to 4000+ Bible versions, 50 AI voices with emotion,
+                Get access to 5,000+ Bible versions, 50 AI voices with emotion,
                 voice marketplace, and much more.
               </p>
             </div>
@@ -267,7 +267,7 @@ export default function PricingPage() {
                 <ul className="space-y-2 mb-5 text-sm" style={{ color: theme.colors.text }}>
                   <li className="flex items-start gap-2">
                     <span className="text-green-500">✓</span>
-                    <strong>4000+</strong> Bible versions
+                    <strong>5,000+</strong> Bible versions
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-green-500">✓</span>
@@ -333,7 +333,7 @@ export default function PricingPage() {
                     <Image src="/images/icons/bible.png" alt="" width={24} height={24} />
                   </div>
                   <h4 className="font-medium mb-1" style={{ color: theme.colors.accent }}>
-                    4000+ Bibles
+                    5,000+ Bibles
                   </h4>
                   <p className="text-sm opacity-70" style={{ color: theme.colors.text }}>
                     Access the world&apos;s largest collection of Bible translations.

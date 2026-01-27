@@ -232,18 +232,42 @@ export default function ScannerPage() {
   if (!isPro) {
     return (
       <div
-        className="min-h-screen flex flex-col items-center justify-center p-4"
+        className="min-h-screen flex flex-col"
         style={{
           background: `url('/images/backgrounds/${theme.background}') center/cover`,
           fontFamily: bodyFont.family,
         }}
       >
-        <UpgradePrompt
-          feature="OCR Scanner"
-          variant="modal"
-          title="OCR Scanner is a Pro Feature"
-          description="Scan physical books and convert them to text with our powerful OCR engine. Upgrade to BiblesVoice Pro for full access."
-        />
+        {/* Header with back button */}
+        <header
+          className="flex items-center justify-between px-4 py-3 flex-shrink-0"
+          style={{
+            background: 'transparent',
+            borderBottom: `1px solid ${theme.colors.accent}20`,
+          }}
+        >
+          <button
+            onClick={() => router.back()}
+            className="p-2 rounded-lg"
+            style={{ background: `${theme.colors.accent}20` }}
+          >
+            <Image src="/images/icons/back.png" alt="Back" width={24} height={24} style={{ transform: 'scaleX(-1)' }} />
+          </button>
+          <h1 className="text-xl" style={{ fontFamily: headingFont.family, color: theme.colors.accent }}>
+            Book Scanner
+          </h1>
+          <div style={{ width: 40 }} />
+        </header>
+
+        {/* Upgrade Prompt centered in remaining space */}
+        <div className="flex-1 flex items-center justify-center p-4">
+          <UpgradePrompt
+            feature="OCR Scanner"
+            variant="modal"
+            title="OCR Scanner is a Pro Feature"
+            description="Scan physical books and convert them to text with our powerful OCR engine. Upgrade to BiblesVoice Pro for full access."
+          />
+        </div>
       </div>
     );
   }
@@ -260,7 +284,7 @@ export default function ScannerPage() {
       <header
         className="flex items-center justify-between px-4 py-3 flex-shrink-0"
         style={{
-          background: `linear-gradient(180deg, ${theme.colors.primary}ee, ${theme.colors.primary}cc)`,
+          background: 'transparent',
           borderBottom: `1px solid ${theme.colors.accent}20`,
         }}
       >
@@ -269,7 +293,7 @@ export default function ScannerPage() {
           className="p-2 rounded-lg"
           style={{ background: `${theme.colors.accent}20` }}
         >
-          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} />
+          <Image src="/images/icons/back.png" alt="Back" width={24} height={24} style={{ transform: 'scaleX(-1)' }} />
         </button>
 
         <h1 className="text-xl" style={{ fontFamily: headingFont.family, color: theme.colors.accent }}>

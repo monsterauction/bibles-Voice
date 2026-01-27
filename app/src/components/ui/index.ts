@@ -7,3 +7,4 @@ export * from './BookCover';
 export * from './TabBar';
 export * from './HamburgerMenu';
 export * from './AudioPlayer';
+export * from './AppHeader';

@@ -212,8 +212,19 @@ function LoginContent() {
           </button>
         </form>
 
+        {/* Forgot Password Link */}
+        <div className="mt-4 text-center">
+          <Link
+            href="/forgot-password"
+            style={{ color: theme.colors.accent }}
+            className="text-sm hover:underline opacity-80"
+          >
+            Forgot your password?
+          </Link>
+        </div>
+
         {/* Footer */}
-        <div className="mt-6 text-center">
+        <div className="mt-4 text-center">
           <p style={{ color: theme.colors.text }} className="opacity-70">
             Don&apos;t have an account?{" "}
             <Link href="/register" style={{ color: theme.colors.accent }} className="hover:underline">

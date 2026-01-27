@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
 import { prisma } from "@/lib/db";
+import { sendVerificationEmail, isEmailConfigured } from "@/lib/email";
 
 export async function POST(request: NextRequest) {
   try {
@@ -52,8 +54,52 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    // Generate verification token
+    const verificationToken = randomBytes(32).toString("hex");
+    const expires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+
+    // Store verification token
+    await prisma.verificationToken.create({
+      data: {
+        identifier: email.toLowerCase(),
+        token: verificationToken,
+        expires,
+      },
+    });
+
+    // Construct verification URL
+    if (!process.env.NEXTAUTH_URL) {
+      throw new Error("NEXTAUTH_URL environment variable is not configured");
+    }
+    const baseUrl = process.env.NEXTAUTH_URL;
+    const verificationUrl = `${baseUrl}/verify-email?token=${verificationToken}&email=${encodeURIComponent(email.toLowerCase())}`;
+
+    // Send verification email
+    if (isEmailConfigured()) {
+      try {
+        await sendVerificationEmail(email.toLowerCase(), verificationUrl);
+      } catch (emailError) {
+        console.error("Failed to send verification email:", emailError);
+        // Don't fail registration if email fails - user can request resend
+      }
+    } else if (process.env.NODE_ENV === "development") {
+      // Only log in development when email is not configured
+      console.log("[DEV] Verification URL:", verificationUrl);
+    }
+
     return NextResponse.json(
-      { message: "Account created successfully", user },
+      {
+        message: "Account created successfully. Please check your email to verify your account.",
+        user,
+        requiresVerification: true,
+        // Only include debug info in development when email not configured
+        ...(process.env.NODE_ENV === "development" && !isEmailConfigured() && {
+          debug: {
+            verificationUrl,
+            note: "Email service not configured - check console for verification link",
+          },
+        }),
+      },
       { status: 201 }
     );
   } catch (error) {

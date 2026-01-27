@@ -7,12 +7,32 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useTheme, THEME_LIST } from '@/lib/theme';
+import { useSession } from 'next-auth/react';
+import { useTheme } from '@/lib/theme';
 import { usePaper, PAPER_STYLES } from '@/lib/paper';
 import { useTypography, BODY_FONTS, HEADING_FONTS } from '@/lib/typography';
+import { useToast } from '@/components/ui/Toast';
+
+const SETTINGS_STORAGE_KEY = 'myspokenpages_settings';
+
+interface Settings {
+  autoNightMode: boolean;
+  keepScreenOn: boolean;
+  syncAcrossDevices: boolean;
+  emotionAI: boolean;
+  karaokeHighlight: boolean;
+}
+
+const DEFAULT_SETTINGS: Settings = {
+  autoNightMode: false,
+  keepScreenOn: true,
+  syncAcrossDevices: true,
+  emotionAI: true,
+  karaokeHighlight: true,
+};
 
 interface SettingsScreenProps {
   onBack?: () => void;
@@ -23,20 +43,63 @@ export function SettingsScreen({ onBack }: SettingsScreenProps) {
   const { paper, setPaperId, paperId } = usePaper();
   const { bodyFont, headingFont, fontSize, lineHeight, setBodyFontId, setHeadingFontId, setFontSize, setLineHeight } = useTypography();
   const router = useRouter();
+  const { data: session } = useSession();
+  const { showToast } = useToast();
 
-  const [activeSection, setActiveSection] = useState<'theme' | 'paper' | 'fonts' | 'reading' | null>(null);
+  const [activeSection, setActiveSection] = useState<'paper' | 'fonts' | 'reading' | null>(null);
+  const [billingLoading, setBillingLoading] = useState(false);
 
-  // Toggle settings
-  const [settings, setSettings] = useState({
-    autoNightMode: false,
-    keepScreenOn: true,
-    syncAcrossDevices: true,
-    emotionAI: true,
-    karaokeHighlight: true,
-  });
+  // Toggle settings - load from localStorage
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 
-  const toggleSetting = (key: keyof typeof settings) => {
+  // Load settings from localStorage on mount
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        setSettings({ ...DEFAULT_SETTINGS, ...parsed });
+      }
+    } catch {
+      // Use defaults if parse fails
+    }
+  }, []);
+
+  // Persist settings to localStorage when changed
+  useEffect(() => {
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [settings]);
+
+  const toggleSetting = (key: keyof Settings) => {
     setSettings(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleManageBilling = async () => {
+    setBillingLoading(true);
+    try {
+      const response = await fetch('/api/stripe/portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ returnUrl: window.location.href }),
+      });
+
+      const data = await response.json();
+
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        showToast(data.error || 'Failed to open billing portal', 'error');
+      }
+    } catch (error) {
+      console.error('Billing portal error:', error);
+      showToast('Failed to open billing portal', 'error');
+    } finally {
+      setBillingLoading(false);
+    }
   };
 
   return (
@@ -72,47 +135,8 @@ export function SettingsScreen({ onBack }: SettingsScreenProps) {
 
       {/* Main Content */}
       <main className="flex-1 overflow-auto pb-6">
-        {/* Theme Section */}
-        <div className="px-3 pt-4">
-          <button
-            onClick={() => setActiveSection(activeSection === 'theme' ? null : 'theme')}
-            className="w-full flex items-center justify-between p-4 rounded-xl"
-            style={{
-              background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
-              border: `1px solid ${theme.colors.accent}30`,
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <Image src="/images/icons/palette.png" alt="" width={24} height={24} />
-              <div className="text-left">
-                <div className="font-semibold" style={{ color: theme.colors.text }}>Theme</div>
-                <div className="text-sm opacity-70" style={{ color: theme.colors.text }}>{theme.name}</div>
-              </div>
-            </div>
-            <span style={{ color: theme.colors.accent, transform: activeSection === 'theme' ? 'rotate(90deg)' : '' }}>›</span>
-          </button>
-
-          {activeSection === 'theme' && (
-            <div className="grid grid-cols-4 gap-2 mt-2 p-2 rounded-lg" style={{ background: `${theme.colors.primary}60` }}>
-              {THEME_LIST.slice(0, 16).map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => setThemeId(t.id)}
-                  className="p-2 rounded-lg transition-all"
-                  style={{
-                    background: t.colors.primary,
-                    border: themeId === t.id ? `2px solid ${theme.colors.accent}` : `1px solid ${t.colors.accent}40`,
-                  }}
-                >
-                  <div className="w-full h-6 rounded" style={{ background: t.colors.accent }} />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
         {/* Paper Section */}
-        <div className="px-3 pt-3">
+        <div className="px-3 pt-4">
           <button
             onClick={() => setActiveSection(activeSection === 'paper' ? null : 'paper')}
             className="w-full flex items-center justify-between p-4 rounded-xl"
@@ -210,6 +234,90 @@ export function SettingsScreen({ onBack }: SettingsScreenProps) {
               </button>
             </div>
           ))}
+        </div>
+
+        {/* Account & Subscription Section */}
+        <div className="px-3 pt-6">
+          <h2 className="text-sm font-semibold mb-2 px-1 opacity-70" style={{ color: theme.colors.text }}>
+            ACCOUNT
+          </h2>
+
+          {/* Subscription Status */}
+          <div
+            className="p-4 rounded-xl mb-2"
+            style={{
+              background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
+              border: `1px solid ${theme.colors.accent}30`,
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{ background: `${theme.colors.accent}30` }}
+                >
+                  <span style={{ color: theme.colors.accent }}>⭐</span>
+                </div>
+                <div>
+                  <div className="font-semibold" style={{ color: theme.colors.text }}>
+                    {session?.user ? 'Pro Subscription' : 'Free Plan'}
+                  </div>
+                  <div className="text-sm opacity-70" style={{ color: theme.colors.text }}>
+                    {session?.user ? 'All features unlocked' : 'Upgrade for full access'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Manage Subscription Button */}
+          {session?.user && (
+            <button
+              onClick={handleManageBilling}
+              disabled={billingLoading}
+              className="w-full p-4 rounded-xl flex items-center justify-between transition-all"
+              style={{
+                background: `linear-gradient(145deg, ${theme.colors.secondary}99, ${theme.colors.primary}cc)`,
+                border: `1px solid ${theme.colors.accent}30`,
+                opacity: billingLoading ? 0.5 : 1,
+              }}
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{ background: `${theme.colors.accent}30` }}
+                >
+                  <span style={{ color: theme.colors.accent }}>💳</span>
+                </div>
+                <div className="text-left">
+                  <div className="font-semibold" style={{ color: theme.colors.text }}>
+                    Manage Subscription
+                  </div>
+                  <div className="text-sm opacity-70" style={{ color: theme.colors.text }}>
+                    Update payment, cancel, or view invoices
+                  </div>
+                </div>
+              </div>
+              <span style={{ color: theme.colors.accent }}>
+                {billingLoading ? '...' : '›'}
+              </span>
+            </button>
+          )}
+
+          {/* Upgrade Button for non-subscribers */}
+          {!session?.user && (
+            <button
+              onClick={() => router.push('/pricing')}
+              className="w-full p-4 rounded-xl flex items-center justify-center gap-2"
+              style={{
+                background: `linear-gradient(135deg, ${theme.colors.accent}, ${theme.colors.accent}cc)`,
+                color: theme.colors.primary,
+              }}
+            >
+              <span className="font-semibold">Upgrade to Pro</span>
+              <span>→</span>
+            </button>
+          )}
         </div>
       </main>
     </div>

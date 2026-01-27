@@ -191,7 +191,7 @@ export default function BibleDownloadsPage() {
       <header
         className="flex items-center justify-between px-4 py-3 flex-shrink-0"
         style={{
-          background: `linear-gradient(180deg, ${theme.colors.primary}ee, ${theme.colors.primary}cc)`,
+          background: 'transparent',
           borderBottom: `1px solid ${theme.colors.accent}20`,
         }}
       >
@@ -221,7 +221,7 @@ export default function BibleDownloadsPage() {
         {/* Subtitle */}
         <p className="text-center mb-4 opacity-70" style={{ color: theme.colors.text }}>
           Download translations to read offline
-          {!isPro && ` (${FREE_FEATURES.bibleCodes.length} free, upgrade for 4000+)`}
+          {!isPro && ` (${FREE_FEATURES.bibleCodes.length} free, upgrade for 5,000+)`}
         </p>
 
         {/* Error message */}

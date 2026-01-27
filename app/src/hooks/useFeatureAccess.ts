@@ -25,7 +25,8 @@ export type Feature =
   | "semantic_search"
   | "reading_analytics"
   | "premium_voices"
-  | "all_bibles";
+  | "all_bibles"
+  | "animated_videos";
 
 const FREE_BIBLE_CODES = ["KJV", "ASV", "WEB", "BBE"];
 

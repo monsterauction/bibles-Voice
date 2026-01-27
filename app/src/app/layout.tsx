@@ -6,6 +6,7 @@ import { LicenseProvider } from "@/lib/licensing/LicenseContext";
 import { ThemeProvider } from "@/lib/theme";
 import { PaperProvider } from "@/lib/paper";
 import { TypographyProvider } from "@/lib/typography";
+import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
 // Primary body font - Classic serif for reading
@@ -50,8 +51,10 @@ export default function RootLayout({
             <ThemeProvider>
               <PaperProvider>
                 <TypographyProvider>
-                  {children}
-                  <GlobalNotifications />
+                  <ToastProvider>
+                    {children}
+                    <GlobalNotifications />
+                  </ToastProvider>
                 </TypographyProvider>
               </PaperProvider>
             </ThemeProvider>

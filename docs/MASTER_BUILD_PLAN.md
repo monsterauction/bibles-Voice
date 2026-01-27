@@ -25,6 +25,7 @@
 | **Library** | NO - Cannot upload/save books |
 | **Voice Training** | NO - But can PAY for trained voice ($49) |
 | **Voice Marketplace** | NO access |
+| **Video Library** | NO - Paid only |
 | **4000+ Bible Versions** | NO - Paid only |
 
 ### PAID Version ($4.99/month OR $49/year)
@@ -36,6 +37,7 @@
 | **Voice Training** | YES ($49 one-time to train your voice) |
 | **Voice Marketplace** | YES - Buy premium voices |
 | **OCR Scanner** | YES - Scan physical books |
+| **Video Library** | YES - Bible videos by book/chapter/verse (Cloudflare R2) |
 | **Multi-Voice Narration** | YES - Different voices for characters |
 
 ---
